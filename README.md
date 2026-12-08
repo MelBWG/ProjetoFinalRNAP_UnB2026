@@ -17,21 +17,21 @@ a função read_dir do arquivo mmfi.py (a partir da linha 212):
 
 De:
 
-`elif mod == 'depth':
-            for img in sorted(glob.glob(os.path.join(dir, "frame*.png"))):
-                _cv_img = cv2.imread(img, cv2.IMREAD_UNCHANGED)  # Default depth value is 16-bit
-                _cv_img *= 0.001  # Convert unit to meter
-                data.append(_cv_img)
-            data = np.array(data)`
+`elif mod == 'depth':`
+            `for img in sorted(glob.glob(os.path.join(dir, "frame*.png"))):`
+                `_cv_img = cv2.imread(img, cv2.IMREAD_UNCHANGED)  # Default depth value is 16-bit`
+                `_cv_img *= 0.001  # Convert unit to meter`
+                `data.append(_cv_img)`
+            `data = np.array(data)`
 
 
 Para:
 
-`elif mod == 'depth':
-            seq_dir = os.path.dirname(dir)
-            hits = glob.glob(os.path.join(seq_dir, "*_depth60.npy"))   # match your NUM_FRAMES
-            if len(hits) != 1:
-                return None         
-            data = np.load(hits[0]).astype(np.float32) * 0.001
-            data = np.array(data)`
+`elif mod == 'depth':`
+            `seq_dir = os.path.dirname(dir)`
+            `hits = glob.glob(os.path.join(seq_dir, "*_depth60.npy"))   # match your NUM_FRAMES`
+            `if len(hits) != 1:`
+                `return None`     
+            `data = np.load(hits[0]).astype(np.float32) * 0.001`
+            `data = np.array(data)`
 
